@@ -1,0 +1,12 @@
+# VisionAI — Requirements macOS
+# Installe tout avec: pip3 install -r requirements.txt
+
+ultralytics>=8.0.0       # YOLOv8 — détection d'objets
+PyQt6>=6.5.0             # Interface desktop native macOS
+opencv-python>=4.8.0     # Webcam + traitement image
+numpy>=1.24.0            # Matrices
+Pillow>=10.0.0           # Manipulation images
+
+# Apple Silicon M1/M2/M3 — GPU Metal automatique via PyTorch
+# torch>=2.0.0            # déjà installé par ultralytics
+# torchvision>=0.15.0
