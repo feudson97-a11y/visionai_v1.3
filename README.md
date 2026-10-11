@@ -1,22 +1,22 @@
-# VisionAI — Guide d'installation macOS
+# VisionAI — macOS Installation Guide
 
-## Structure du projet
+## Project structure
 
 ```
 visionai/
-├── main.py          ← Application principale (UI PyQt6)
-├── detector.py      ← Moteur de détection YOLOv8
-├── styles.py        ← Thème visuel dark mode
-├── requirements.txt ← Dépendances Python
-├── run.sh           ← Script d'installation & lancement automatique
+├── main.py          ← Main application (PyQt6 UI)
+├── detector.py      ← YOLOv8 detection engine
+├── styles.py        ← Dark mode visual theme
+├── requirements.txt ← Python dependencies
+├── run.sh           ← Automatic install & launch script
 └── README.md
 ```
 
 ---
 
-## Méthode 1 — Script automatique (recommandé)
+## Option 1 — Automatic script (recommended)
 
-Ouvre le **Terminal** sur ton Mac et tape :
+Open **Terminal** on your Mac and run:
 
 ```bash
 cd ~/Desktop/visionai
@@ -24,50 +24,50 @@ chmod +x run.sh
 ./run.sh
 ```
 
-Le script installe tout automatiquement et lance l'app. C'est tout !
+The script installs everything automatically and launches the app. That's it!
 
 ---
 
-## Méthode 2 — Manuel
+## Option 2 — Manual
 
-### Étape 1 — Ouvre le Terminal
-`Cmd + Espace` → tape "Terminal" → Entrée
+### Step 1 — Open Terminal
+`Cmd + Space` → type "Terminal" → Enter
 
-### Étape 2 — Va dans le dossier du projet
+### Step 2 — Go to the project folder
 ```bash
 cd ~/Desktop/visionai
 ```
 
-### Étape 3 — Crée l'environnement virtuel
+### Step 3 — Create the virtual environment
 ```bash
 python3 -m venv venv
 source venv/bin/activate
 ```
 
-### Étape 4 — Installe les dépendances
+### Step 4 — Install the dependencies
 ```bash
 pip3 install -r requirements.txt
 ```
 
-### Étape 5 — Lance l'app
+### Step 5 — Launch the app
 ```bash
 python3 main.py
 ```
 
 ---
 
-## Compatibilité Mac
+## Mac compatibility
 
-| Mac | Puce | GPU | Performance |
+| Mac | Chip | GPU | Performance |
 |-----|------|-----|-------------|
-| MacBook M1/M2/M3 | Apple Silicon | Metal (auto) | ⚡ Très rapide |
-| MacBook Intel | Intel | CPU | ✅ Correct |
-| iMac M-series | Apple Silicon | Metal (auto) | ⚡ Très rapide |
-| Mac mini M-series | Apple Silicon | Metal (auto) | ⚡ Très rapide |
+| MacBook M1/M2/M3 | Apple Silicon | Metal (auto) | ⚡ Very fast |
+| MacBook Intel | Intel | CPU | ✅ Good |
+| iMac M-series | Apple Silicon | Metal (auto) | ⚡ Very fast |
+| Mac mini M-series | Apple Silicon | Metal (auto) | ⚡ Very fast |
 
 ---
 
-## Problèmes fréquents sur Mac
+## Common issues on Mac
 
 ### ❌ "python3: command not found"
 ```bash
@@ -81,45 +81,45 @@ chmod +x run.sh
 ./run.sh
 ```
 
-### ❌ La webcam ne s'ouvre pas
-Sur macOS, l'accès à la webcam nécessite une autorisation.
-Va dans : **Réglages Système → Confidentialité → Caméra** → Active l'accès pour Terminal.
+### ❌ The webcam does not open
+On macOS, webcam access requires permission.
+Go to: **System Settings → Privacy & Security → Camera** → allow access for Terminal.
 
-### ❌ PyQt6 ne s'installe pas
+### ❌ PyQt6 fails to install
 ```bash
 pip3 install --upgrade pip
 pip3 install PyQt6 --no-cache-dir
 ```
 
-### ❌ "xcrun: error" sur Apple Silicon
+### ❌ "xcrun: error" on Apple Silicon
 ```bash
 xcode-select --install
 ```
 
 ---
 
-## Fonctionnalités
+## Features
 
-- **Image Upload** — Drag & drop ou bouton Open
-- **Live Webcam** — Détection temps réel
-- **80 classes COCO** — Personne, voiture, chien, chaise, téléphone...
-- **Confidence slider** — Ajuste la sensibilité
-- **Bounding boxes** — Couleurs uniques par classe (80 couleurs distinctes)
-- **Snapshot** — Sauvegarde la frame annotée
-- **Export JSON** — Exporte les détections (label, confidence, bounding box)
-- **FPS counter** — Mesure les vraies perfs d'inférence
-- **Sélecteur de modèle** — Nano / Small / Medium / Large depuis le header
+- **Image Upload** — Drag & drop or the Open button
+- **Live Webcam** — Real-time detection
+- **80 COCO classes** — Person, car, dog, chair, phone...
+- **Confidence slider** — Adjust the sensitivity
+- **Bounding boxes** — A unique color per class (80 distinct colors)
+- **Snapshot** — Save the annotated frame
+- **JSON export** — Export detections (label, confidence, bounding box)
+- **FPS counter** — Measures real inference performance
+- **Model selector** — Nano / Small / Medium / Large from the header
 
 ---
 
-## Corrections v1.1
+## v1.1 fixes
 
-- ✅ Signal webcam correctement routé (plus de détections sur le mauvais onglet)
-- ✅ Race condition sur DetectionThread corrigée (QMutex + flag protecting)
-- ✅ `cls_id` casté en `int` explicitement (évite KeyError silencieux)
-- ✅ Chargement modèle dans un thread (plus de freeze UI au démarrage)
-- ✅ FPS mesuré sur les détections, pas sur les frames webcam
-- ✅ Webcam stoppée automatiquement au changement d'onglet
-- ✅ Palette 80 couleurs distinctes via HSV (plus de collisions)
-- ✅ Export JSON des détections
-- ✅ Sélecteur de variante YOLO dans le header
+- ✅ Webcam signal routed correctly (no more detections on the wrong tab)
+- ✅ Race condition in DetectionThread fixed (QMutex + protecting flag)
+- ✅ `cls_id` explicitly cast to `int` (prevents a silent KeyError)
+- ✅ Model loaded in a background thread (no more UI freeze at startup)
+- ✅ FPS measured on detections, not on webcam frames
+- ✅ Webcam stopped automatically when switching tabs
+- ✅ 80-color distinct palette via HSV (no more collisions)
+- ✅ JSON export of detections
+- ✅ YOLO variant selector in the header
